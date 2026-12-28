@@ -21,6 +21,7 @@ Every version also stays available under
 | `text/<cc>-domains.txt`, `-ipv4.txt`, `-ipv6.txt` | Anything | Plain text |
 | `sing-box/geosite-<cc>.srs`, `geoip-<cc>.srs` | sing-box | Compiled rule sets, with the JSON source beside them |
 | `mihomo/geosite-<cc>.mrs`, `geoip-<cc>.mrs` | Mihomo | Compiled rule sets, with the text source beside them |
+| `direct.zip`, `direct.json` | The undoor apps | The four countries in one file, and its signed version |
 | `clash/<cc>.yaml` | Clash, Mihomo | Classical rule provider |
 | `surge/<cc>.list` | Surge, Shadowrocket, Loon | Rule list |
 | `amnezia/<cc>-ipv4.json` | AmneziaVPN | Split tunnelling import |
@@ -52,6 +53,19 @@ matters there too:
   { "ip": ["geoip:ru"], "outboundTag": "direct" }
 ]
 ```
+
+## Signed updates
+
+`direct.json` names the newest version and is signed with Ed25519:
+
+```json
+{"payload": "<base64>", "signature": "<base64>"}
+```
+
+The payload is `{"version": "202612280105", "size": …, "sha256": "…"}` and describes
+`https://github.com/undoor-org/routing-rules/releases/download/<version>/direct.zip`.
+The signature covers `undoor.routing-rules.v1`, a zero byte, and the payload's bytes.
+The public keys are in [`keys/`](keys): the one in use, and a spare.
 
 ## Pinning a version
 
