@@ -131,6 +131,19 @@ class FormatTests(unittest.TestCase):
                          [{"domain_suffix": ["ir"], "domain": ["a.com"], "domain_regex": ["x"]}])
 
 
+class DirectFileTests(unittest.TestCase):
+    def test_every_country_has_an_exceptions_category(self):
+        config = {"countries": {"ir": {"category": "category-ir"}, "ru": {"category": "category-ru"}}, "skip_categories": []}
+        empty = {"domains": [("domain", "ir")], "exceptions": [], "ipv4": [net("5.0.0.0/8")], "ipv6": []}
+        results = {"ir": empty, "ru": {**empty, "exceptions": [("domain", "blocked.ru")]}}
+        with tempfile.TemporaryDirectory() as work:
+            formats.write_all(Path(work), config, {}, results, None, None)
+            written = dat.read(Path(work) / "geosite-direct.dat")
+        self.assertEqual(sorted(written), ["category-ir", "category-ir-exceptions", "category-ru", "category-ru-exceptions"])
+        self.assertEqual(dat.domains(written["category-ir-exceptions"]), {("full", "none.invalid")})
+        self.assertEqual(dat.domains(written["category-ru-exceptions"]), {("domain", "blocked.ru")})
+
+
 class ArchiveTests(unittest.TestCase):
     def test_archive_holds_the_apps_files_and_repeats_exactly(self):
         with tempfile.TemporaryDirectory() as work:
