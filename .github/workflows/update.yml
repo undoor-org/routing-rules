@@ -45,7 +45,9 @@ jobs:
         env:
           ALLOW_DROP: ${{ inputs.allow_drop && '--allow-drop' || '' }}
         run: |
-          python3 -B scripts/build.py $ALLOW_DROP \
+          version=$(date -u +%Y%m%d%H%M)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          python3 -B scripts/build.py $ALLOW_DROP --version "$version" \
             --sing-box "$RUNNER_TEMP/tools/sing-box" --mihomo "$RUNNER_TEMP/tools/mihomo" | tee "$RUNNER_TEMP/summary.md"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
@@ -61,9 +63,14 @@ jobs:
           ! match geoip-ir 8.8.8.8
           for file in dist/mihomo/*.txt; do test -s "${file%.txt}.mrs"; done
 
+      - name: Sign
+        env:
+          LIST_SIGNING_KEY: ${{ secrets.LIST_SIGNING_KEY }}
+        run: scripts/sign.sh dist/direct.zip "$VERSION" dist/direct.json
+
       - name: Publish
         run: |
-          tag=$(date -u +%Y%m%d%H%M)
+          tag=$VERSION
           bot() { git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' "$@"; }
 
           git add data
@@ -72,7 +79,7 @@ jobs:
 
           (cd dist && zip -qr "$RUNNER_TEMP/rules.zip" .)
           gh release create "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/summary.md" \
-            dist/*.dat dist/*.sha256sum dist/manifest.json "$RUNNER_TEMP/rules.zip"
+            dist/*.dat dist/*.sha256sum dist/manifest.json dist/direct.zip dist/direct.json "$RUNNER_TEMP/rules.zip"
 
           # The release branch holds only the newest files, for direct links.
           cd dist

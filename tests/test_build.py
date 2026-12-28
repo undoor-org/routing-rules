@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -128,6 +129,22 @@ class FormatTests(unittest.TestCase):
             "DOMAIN-SUFFIX,ir", "DOMAIN,a.com", "IP-CIDR,5.0.0.0/8,no-resolve", "IP-CIDR6,2001:db8::/32,no-resolve"])
         self.assertEqual(formats.sing_box_source(rules)["rules"],
                          [{"domain_suffix": ["ir"], "domain": ["a.com"], "domain_regex": ["x"]}])
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_archive_holds_the_apps_files_and_repeats_exactly(self):
+        with tempfile.TemporaryDirectory() as work:
+            dist = Path(work)
+            (dist / "geosite-direct.dat").write_bytes(b"sites")
+            for name in ("ir-ipv4", "ir-ipv6"):
+                build.write_lines(dist / "text" / f"{name}.txt", [name])
+            for name in ("a.zip", "b.zip"):
+                build.write_archive(dist / name, dist, "202612280105", ["ir"])
+            self.assertEqual((dist / "a.zip").read_bytes(), (dist / "b.zip").read_bytes())
+            with zipfile.ZipFile(dist / "a.zip") as archive:
+                self.assertEqual({name: archive.read(name) for name in archive.namelist()}, {
+                    "VERSION": b"202612280105\n", "geosite.dat": b"sites",
+                    "ir-ipv4.txt": b"ir-ipv4\n", "ir-ipv6.txt": b"ir-ipv6\n"})
 
 
 class ConfigTests(unittest.TestCase):

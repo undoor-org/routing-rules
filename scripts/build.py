@@ -13,11 +13,13 @@ import hashlib
 import ipaddress
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
 import time
 import urllib.request
+import zipfile
 
 import dat
 import formats
@@ -190,6 +192,20 @@ def write_data(folder, results):
             write_lines(folder / code / "exceptions.txt", (f"{k}:{v}" for k, v in result["exceptions"]))
 
 
+def write_archive(path, dist, version, codes):
+    """direct.zip: everything the undoor apps need, in one file.
+
+    The same lists and version always give the same bytes.
+    """
+    files = {"VERSION": f"{version}\n".encode(), "geosite.dat": (dist / "geosite-direct.dat").read_bytes()}
+    for code in codes:
+        for family in ("ipv4", "ipv6"):
+            files[f"{code}-{family}.txt"] = (dist / "text" / f"{code}-{family}.txt").read_bytes()
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for name in sorted(files):
+            archive.writestr(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), files[name], zipfile.ZIP_DEFLATED)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cache", type=Path, help="keep downloads here and reuse the ones still current")
@@ -198,7 +214,11 @@ def main():
     parser.add_argument("--allow-drop", action="store_true", help="accept lists that shrank a lot")
     parser.add_argument("--sing-box", help="sing-box binary, for .srs files")
     parser.add_argument("--mihomo", help="mihomo binary, for .mrs files")
+    parser.add_argument("--version", default=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M"),
+                        help="the build time in UTC, YYYYMMDDhhmm; a larger one is newer")
     args = parser.parse_args()
+    if not re.fullmatch(r"20\d{10}", args.version):
+        parser.error("--version is YYYYMMDDhhmm")
     config = json.loads((ROOT / "countries.json").read_text(encoding="utf-8"))
     if args.allow_drop:
         config["max_drop_percent"] = 100
@@ -220,12 +240,14 @@ def main():
     shutil.rmtree(args.dist, ignore_errors=True)
     args.dist.mkdir(parents=True)
     formats.write_all(args.dist, config, sources, results, args.sing_box, args.mihomo)
+    write_archive(args.dist / "direct.zip", args.dist, args.version, config["countries"])
 
     staged = args.data.with_name(args.data.name + ".new")
     shutil.rmtree(staged, ignore_errors=True)
     write_data(staged, results)
     manifest = {
-        "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        "version": args.version,
+        "updated": f"{args.version[:4]}-{args.version[4:6]}-{args.version[6:8]}",
         "sources": {name: {"repo": spec["repo"], "sha256": sources[name]["sha256"]}
                     for name, spec in config["sources"].items()},
         "countries": {code: {name: len(result[name]) for name in (*FILES, "exceptions")}
