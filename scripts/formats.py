@@ -102,9 +102,10 @@ def write_all(dist, config, sources, results, sing_box, mihomo):
     for code, spec in config["countries"].items():
         result, category = results[code], spec["category"]
         direct_sites[category] = dat.domain_entry(category, result["domains"])
-        if result["exceptions"]:
-            name = f"{category}-exceptions"
-            direct_sites[name] = dat.domain_entry(name, result["exceptions"])
+        # Always there, so an app can name it for every country: Xray does not
+        # start with a category its file lacks. ".invalid" never exists.
+        name = f"{category}-exceptions"
+        direct_sites[name] = dat.domain_entry(name, result["exceptions"] or [("full", "none.invalid")])
         direct_ips[code] = dat.network_entry(code, result["ipv4"] + result["ipv6"])
         write_country(dist, code, result, sing_box, mihomo)
 
