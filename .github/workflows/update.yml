@@ -73,7 +73,8 @@ jobs:
           tag=$VERSION
           bot() { git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' "$@"; }
 
-          git add data
+          # Only the summary: the lists themselves are in the release.
+          git add data/manifest.json
           bot commit -m "Update lists $tag"
           git push origin HEAD:main
 
@@ -88,3 +89,7 @@ jobs:
           bot commit -qm "$tag"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
             push -f "https://github.com/$GITHUB_REPOSITORY" release
+
+      # Old address data may not be kept: README, "Old versions".
+      - name: Delete versions older than 30 days
+        run: scripts/prune.sh 30

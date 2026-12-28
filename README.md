@@ -67,11 +67,12 @@ The payload is `{"version": "202612280105", "size": …, "sha256": "…"}` and d
 The signature covers `undoor.routing-rules.v1`, a zero byte, and the payload's bytes.
 The public keys are in [`keys/`](keys): the one in use, and a spare.
 
-## Pinning a version
+## Old versions
 
-`data/` on the `main` branch holds the lists as text, with the source hashes and
-rule counts in `data/manifest.json`. It is committed, never force-pushed, so a
-project can pin a commit (for example as a git submodule) and build offline.
+Versions are kept for 30 days and then deleted, because the terms of the address
+data ask for old copies to go. The latest version always stays. To build
+from a fixed version for longer, keep your own copy of its `direct.zip`.
+`data/manifest.json` on `main` has the latest version's source hashes and rule counts.
 
 ## Sources
 

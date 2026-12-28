@@ -1,6 +1,6 @@
 """Builds the direct-routing lists of every country in countries.json.
 
-  data/<cc>/   the lists as text, committed, so a project can pin a commit
+  data/        the lists as text; only manifest.json is committed
   dist/        every format, published as a release
 
 Nothing in data/ changes unless every country passes its checks.
