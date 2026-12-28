@@ -1,4 +1,5 @@
 {
+  "version": "202612280144",
   "updated": "2026-12-28",
   "sources": {
     "v2fly": {
@@ -24,7 +25,7 @@
     "russia": {
       "repo": "runetfreedom/russia-v2ray-rules-dat",
       "sha256": {
-        "geosite.dat": "6c67d7ef7e91c2f71c2609e67a82df7e7a50884e1925d604da92788adcd914ee",
+        "geosite.dat": "e74d57146ed2e6c34337d86c384e8d41d1c878dfcdbf207a695c283a0c86fdb9",
         "geoip.dat": "14389cea37c3b348e32a4ae1abe8d80ca44a1e1c8ec5fc00ea8d717aac717aa6"
       }
     }
