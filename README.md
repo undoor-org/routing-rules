@@ -2,7 +2,7 @@
 
 Lists of the domains and IP addresses that should connect **directly**, without
 the VPN, for people in **Iran, China, Russia and Turkey**. They are rebuilt every
-week and published for Xray, sing-box, Clash/Mihomo, Surge, AmneziaVPN, MikroTik
+two days and published for Xray, sing-box, Clash/Mihomo, Surge, AmneziaVPN, MikroTik
 and nginx.
 
 [فارسی](#فارسی)
@@ -11,7 +11,7 @@ and nginx.
 
 Links have the form
 `https://raw.githubusercontent.com/undoor-org/routing-rules/release/<file>`.
-Every weekly version also stays available under
+Every version also stays available under
 [Releases](https://github.com/undoor-org/routing-rules/releases).
 
 | File | For | Contents |
@@ -105,7 +105,7 @@ from [lite.ip2location.com](https://lite.ip2location.com).
 
 <div dir="rtl">
 
-لیست دامنه‌ها و آی‌پی‌هایی که در **ایران، چین، روسیه و ترکیه** باید مستقیم و بدون VPN باز شوند. لیست‌ها هر هفته ساخته می‌شوند و برای Xray، ‏sing-box، ‏Clash، ‏Surge، ‏AmneziaVPN، میکروتیک و nginx آماده‌اند.
+لیست دامنه‌ها و آی‌پی‌هایی که در **ایران، چین، روسیه و ترکیه** باید مستقیم و بدون VPN باز شوند. لیست‌ها هر دو روز ساخته می‌شوند و برای Xray، ‏sing-box، ‏Clash، ‏Surge، ‏AmneziaVPN، میکروتیک و nginx آماده‌اند.
 
 - فقط لیست‌های مستقیم، با حجم کم: `geosite-direct.dat` و `geoip-direct.dat`
 - فایل کامل با همهٔ دسته‌ها: `geosite.dat` و `geoip.dat`
