@@ -1,32 +1,32 @@
 {
-  "version": "202612292057",
-  "updated": "2026-12-29",
+  "version": "202612312040",
+  "updated": "2026-12-31",
   "sources": {
     "v2fly": {
       "repo": "v2fly/domain-list-community",
       "sha256": {
-        "dlc.dat": "d0dcbe03f3cf71d869e2b41fc1888f1446cbb1ed2663840b408da5580b3a7c72"
+        "dlc.dat": "1348511b7f8711e7c6f533847884f62c48269d86950663f58126c8ff0053468b"
       }
     },
     "iran": {
       "repo": "FDeghy/Iran-v2ray-rules",
       "sha256": {
-        "geosite.dat": "5ca4cdf53bacec861827fe75905346bdc13e7f82a3217f7ade902bba936c1510",
-        "geoip.dat": "c2a8ff201274a33980f8b83a452b6177cf663e82f841d5e4e41eee50520d05cf"
+        "geosite.dat": "b29e405f39b85a86f92f1990ef2352b12ed9e9041e532a55bcf31814435665f8",
+        "geoip.dat": "a9581f53e92c67b28d20ae40ce68ade84f0e37b8564f52c74e19cc7344b20d4e"
       }
     },
     "china": {
       "repo": "Loyalsoldier/v2ray-rules-dat",
       "sha256": {
-        "geosite.dat": "ec84273c9e8512618f0d0afd3b582034b35748b64d903990ba48eb7e9af694dd",
+        "geosite.dat": "e54bde4aa4815a0c31c1ce3d56b2c7a4d92bc91fe11156c61d99b644db9f6322",
         "geoip.dat": "ee2eef2e340ee28729eb2a81929e20fc4662a98151f893f1a04bf4b275606ffc"
       }
     },
     "russia": {
       "repo": "runetfreedom/russia-v2ray-rules-dat",
       "sha256": {
-        "geosite.dat": "2a191db8e4db4341c6a37d7af47309350e56e67a8442beeb05617a5e6641f500",
-        "geoip.dat": "f945a388dc8591df663736c797ae35c0942ef13285d8c6ff931feab3d16dfccf"
+        "geosite.dat": "d29d726e9e2e6bd023547032f3084111d0bcb1d73b8f05299037bf583e87a601",
+        "geoip.dat": "97f082c4361c8db4f3f820e99305ae136666f4ef09990dce2c6d301df574a11c"
       }
     }
   },
@@ -38,38 +38,38 @@
       "exceptions": 0
     },
     "cn": {
-      "domains": 108097,
-      "ipv4": 7310,
+      "domains": 108110,
+      "ipv4": 7311,
       "ipv6": 11489,
       "exceptions": 22
     },
     "ru": {
       "domains": 907,
-      "ipv4": 13072,
+      "ipv4": 13088,
       "ipv6": 12221,
       "exceptions": 19899
     },
     "tr": {
       "domains": 88,
-      "ipv4": 3768,
-      "ipv6": 2505,
+      "ipv4": 3772,
+      "ipv6": 2507,
       "exceptions": 0
     }
   },
   "files": {
-    "cn/domains.txt": "59e428bdc25aa175833211950ba1267a477c2a0a766909d13b873be4e52313d2",
+    "cn/domains.txt": "2bb687f8739cdd35da57d448f820814b7e3bda255efd9d6d47ffc5198b31ea86",
     "cn/exceptions.txt": "c50bb5de668ecc6a55272b7e7be5707b7561ef40344da79de6ec1dc943a0ce69",
-    "cn/ipv4.txt": "1e3a75ec8717d27cd5dbdeaa7eb684881597308639e040385d5fa0e87a6829b4",
+    "cn/ipv4.txt": "439e2a8256261d3c94aad0f24124f9bb70bb27076ada103419952a63f832f2b7",
     "cn/ipv6.txt": "3ae0fb0aa15124d4a69ccaff21cae1dd562594af7a55953ca84383ef33bae818",
     "ir/domains.txt": "09ee71cf6e6a5290bcfe055517e4e1f2954cb9e64631ed48b9a0dcbc14f2dc1b",
     "ir/ipv4.txt": "5161505199c0d66e981e9a194a2233fe4203e39446aaa050e22c66d909394ddf",
     "ir/ipv6.txt": "b770bb260c7c344e37e1272127130059d374c0ce2188ece432711922d2413d88",
     "ru/domains.txt": "8c5eb39dfb02ffffcd031e8722f5b22f6be5e7f333f3adfa4027974507b63659",
     "ru/exceptions.txt": "fbc2a4332639b29618da888b026fa4de9677930a8c07205e789afd57b6395fe6",
-    "ru/ipv4.txt": "28fd4c3c4a71d984e3adc785d573682908df7a6c1ec73b9acffb7220fd87137d",
-    "ru/ipv6.txt": "407b31a7486282652be4447475b3331cf3bb160e1199eb7c4b673225ec257de8",
+    "ru/ipv4.txt": "b65cd6d24272e23ad1acbf13da5a95a49dbaee8f43917600e33a64883cf533ea",
+    "ru/ipv6.txt": "e7b53cd0f9c85e59ac237e0ce9cd692352cc081ba9835367191a95089dbe1467",
     "tr/domains.txt": "63ab43f225b8d22e0ef2589d4c6683584bb687bdc06142b8c0eb2077e4cddd6c",
-    "tr/ipv4.txt": "d2326de9b8255dda929158fe7903fb8065161d6c147443163eaa9af1a486a54c",
-    "tr/ipv6.txt": "5e10e4fe4b06107f9cab5272207dd301f7ea17bfc055d8a25f3d1a649b6013a9"
+    "tr/ipv4.txt": "34fe0571d2d9cb72e3481b200e772d913cd8fbe4ef1a8a5b921eae4dc2b4f9c0",
+    "tr/ipv6.txt": "00df43318051ec9e3c1c0f18ebe6a2c27ed367fbd878e34b1700f9dcb6a36695"
   }
 }
