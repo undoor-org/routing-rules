@@ -1,32 +1,32 @@
 {
-  "version": "202612312040",
-  "updated": "2026-12-31",
+  "version": "202701012059",
+  "updated": "2027-01-01",
   "sources": {
     "v2fly": {
       "repo": "v2fly/domain-list-community",
       "sha256": {
-        "dlc.dat": "1348511b7f8711e7c6f533847884f62c48269d86950663f58126c8ff0053468b"
+        "dlc.dat": "799f86272a7d1671c19d4b377e6ff991d29a19afc5db40ab2a1992fc503027e5"
       }
     },
     "iran": {
       "repo": "FDeghy/Iran-v2ray-rules",
       "sha256": {
-        "geosite.dat": "b29e405f39b85a86f92f1990ef2352b12ed9e9041e532a55bcf31814435665f8",
-        "geoip.dat": "a9581f53e92c67b28d20ae40ce68ade84f0e37b8564f52c74e19cc7344b20d4e"
+        "geosite.dat": "964d3edcc2a9a380ac8795d40ab7f7193f33cf8e479fc2f88d1cdf4ecd186d35",
+        "geoip.dat": "bdaa38978834094a8abc78bb9ab813da1227525ba8ac5357b31312489f9db2df"
       }
     },
     "china": {
       "repo": "Loyalsoldier/v2ray-rules-dat",
       "sha256": {
-        "geosite.dat": "e54bde4aa4815a0c31c1ce3d56b2c7a4d92bc91fe11156c61d99b644db9f6322",
-        "geoip.dat": "ee2eef2e340ee28729eb2a81929e20fc4662a98151f893f1a04bf4b275606ffc"
+        "geosite.dat": "908330c5c5a0febb2049a21e38399638171241d2f8ddd8b8b71f42acad227243",
+        "geoip.dat": "3886f20a9b8bc0f3e0eddac56b400f6d2a8ea1b31a2537d59e9872ae7826070d"
       }
     },
     "russia": {
       "repo": "runetfreedom/russia-v2ray-rules-dat",
       "sha256": {
-        "geosite.dat": "d29d726e9e2e6bd023547032f3084111d0bcb1d73b8f05299037bf583e87a601",
-        "geoip.dat": "97f082c4361c8db4f3f820e99305ae136666f4ef09990dce2c6d301df574a11c"
+        "geosite.dat": "40f4e0f615ad8f14a07bc5c7feef5a82c8dee950af8fefa9401c0eeb2510e9db",
+        "geoip.dat": "3f8ac26e1b5585aebaa5977c1bd585c4755ab2becef132f1484c587904767318"
       }
     }
   },
@@ -38,38 +38,38 @@
       "exceptions": 0
     },
     "cn": {
-      "domains": 108110,
-      "ipv4": 7311,
-      "ipv6": 11489,
+      "domains": 108144,
+      "ipv4": 7312,
+      "ipv6": 11488,
       "exceptions": 22
     },
     "ru": {
       "domains": 907,
-      "ipv4": 13088,
-      "ipv6": 12221,
+      "ipv4": 13021,
+      "ipv6": 12244,
       "exceptions": 19899
     },
     "tr": {
       "domains": 88,
-      "ipv4": 3772,
-      "ipv6": 2507,
+      "ipv4": 3769,
+      "ipv6": 2504,
       "exceptions": 0
     }
   },
   "files": {
-    "cn/domains.txt": "2bb687f8739cdd35da57d448f820814b7e3bda255efd9d6d47ffc5198b31ea86",
+    "cn/domains.txt": "198bbc2e121c91af692b6c4f5fcb9d941f0981ff2bbc23a4e490eb1b4a69f549",
     "cn/exceptions.txt": "c50bb5de668ecc6a55272b7e7be5707b7561ef40344da79de6ec1dc943a0ce69",
-    "cn/ipv4.txt": "439e2a8256261d3c94aad0f24124f9bb70bb27076ada103419952a63f832f2b7",
-    "cn/ipv6.txt": "3ae0fb0aa15124d4a69ccaff21cae1dd562594af7a55953ca84383ef33bae818",
+    "cn/ipv4.txt": "93fcae6ef8a249fd11d80ad35a8a3916ba1e2124c8b05ca46cbd2345d3cd5520",
+    "cn/ipv6.txt": "03be02816463865dcbd1bedabf572a85cbfc24f273c4f14b875f42eab78265cb",
     "ir/domains.txt": "09ee71cf6e6a5290bcfe055517e4e1f2954cb9e64631ed48b9a0dcbc14f2dc1b",
     "ir/ipv4.txt": "5161505199c0d66e981e9a194a2233fe4203e39446aaa050e22c66d909394ddf",
     "ir/ipv6.txt": "b770bb260c7c344e37e1272127130059d374c0ce2188ece432711922d2413d88",
     "ru/domains.txt": "8c5eb39dfb02ffffcd031e8722f5b22f6be5e7f333f3adfa4027974507b63659",
     "ru/exceptions.txt": "fbc2a4332639b29618da888b026fa4de9677930a8c07205e789afd57b6395fe6",
-    "ru/ipv4.txt": "b65cd6d24272e23ad1acbf13da5a95a49dbaee8f43917600e33a64883cf533ea",
-    "ru/ipv6.txt": "e7b53cd0f9c85e59ac237e0ce9cd692352cc081ba9835367191a95089dbe1467",
+    "ru/ipv4.txt": "49fdc2005fcd23d697b6938833ca02235d2cbb6a20efaf535ef83fc4065ca1ce",
+    "ru/ipv6.txt": "97494b22018d9f5446b9f398bc37564ec8c2f68b022edce37bbd106d01894165",
     "tr/domains.txt": "63ab43f225b8d22e0ef2589d4c6683584bb687bdc06142b8c0eb2077e4cddd6c",
-    "tr/ipv4.txt": "34fe0571d2d9cb72e3481b200e772d913cd8fbe4ef1a8a5b921eae4dc2b4f9c0",
-    "tr/ipv6.txt": "00df43318051ec9e3c1c0f18ebe6a2c27ed367fbd878e34b1700f9dcb6a36695"
+    "tr/ipv4.txt": "887b6dbb402199da4a5813adfb91eac9142929c65c4f6178924c7b7dd838e439",
+    "tr/ipv6.txt": "274087a19dd1afcff48dfcddcc738a3e80cca5df5e4ae0940c4a600a3a14ee5b"
   }
 }
